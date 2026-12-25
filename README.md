@@ -2,7 +2,7 @@
 
 Antonio: esto pone en tu juego de Pylos una IA que ya está **calculada**. No hay que entrenar nada ni usar un ordenador. Se hace con la pestaña **Code** de la app de Claude: Claude trabaja en una máquina en la nube, guarda los cambios en GitHub y tú los ves en tu móvil.
 
-> **¿Eres Claude y Antonio te ha pedido que leas este repositorio?** Ve al apartado [Instrucciones para Claude](#instrucciones-para-claude).
+> **¿Eres Claude y Antonio te ha pedido que leas este repositorio?** Ve al apartado [Instrucciones para Claude](#instrucciones-para-claude). Si tu herramienta solo te da un resumen de esta página, lee el texto completo con `curl -fsSL https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main/README.md`.
 
 ## 1. Pruébala ahora
 
@@ -71,7 +71,7 @@ Este apartado es para la sesión de Claude Code que trabaja en el repositorio de
 Antonio trabaja solo desde el móvil: no tiene terminal ni ordenador. Ejecuta tú todos los comandos, pregúntale solo lo que no puedas decidir y contéstale corto.
 
 1. **Comprueba dónde estás.** El proyecto abierto tiene que ser el del juego de Pylos de Antonio. Si no hay ningún repositorio abierto, o es otro, dile que empiece una conversación nueva en **Code** eligiendo el suyo, y para.
-2. **Instala el kit**, salvo que ya exista `docs/kit-ia-invencible/` en el proyecto. Descarga el instalador y léelo. Solo copia archivos de texto de este repositorio, comprueba sus huellas y añade un apartado a `CLAUDE.md`:
+2. **Instala el kit**, salvo que ya exista `docs/kit-ia-invencible/` en el proyecto. Descarga el instalador y léelo. Copia archivos de texto de este repositorio en `docs/kit-ia-invencible/` y `.claude/skills/tarea/`, comprueba sus huellas, añade un apartado a `CLAUDE.md`, crea `.claude/settings.json` si no existe (solo modelo y esfuerzo) y ejecuta la prueba del kit con Node. No toca el juego:
 
    ```bash
    curl -fsSL -o /tmp/instalar.sh https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main/instalar.sh

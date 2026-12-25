@@ -143,7 +143,7 @@ const v = await tb.value(me, op);                  // 0, impar o par
 
 Si el servidor ignora `Range` y responde `200` en lugar de `206`, lanza un error a propósito: sin esa comprobación descargaría un archivo entero por consulta.
 
-Los móviles pierden la red a ratos. Cada descarga se intenta dos veces y nunca espera más de 20 segundos en total. Si aun así falla, esa jugada la decide el buscador, la respuesta lleva el motivo en `error` y la siguiente jugada vuelve a intentar leer la tabla.
+Los móviles pierden la red a ratos, y GitHub Pages deja de vez en cuando un archivo sin contestar mientras llena su caché. Por eso, si una descarga falla o no ha terminado en 4 segundos, se pide también a una segunda dirección y vale la primera respuesta. Si la tabla está en `USUARIO.github.io`, la segunda dirección es el mismo archivo en `raw.githubusercontent.com`; en otro sitio, se repite la misma. Nunca se espera más de 20 segundos en total. Si aun así falla, esa jugada la decide el buscador, la respuesta lleva el motivo en `error` y la siguiente jugada vuelve a intentar leer la tabla.
 
 ### Dónde están las tablas (`tablas.mjs`)
 

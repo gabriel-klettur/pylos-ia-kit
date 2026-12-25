@@ -3,7 +3,7 @@
 15f164b4d2d15e6efc9279d29e26cf566fd5cb520f87d18f0bdf02362a585918  CLAUDE.md
 acc97e6e8af7b2134619a9f0abb1df198334018a0beff436fe919b77b89886b7  docs/kit-ia-invencible/.gitignore
 2161555bb961ad85bcc474a8be51c9ee600a75955b6fbd9373506ec8c18f7b48  docs/kit-ia-invencible/1-REGLAS-Y-MODELO.md
-d3758a467258cc695d54d854308b254c6d2f80481361e5bded887741286f18d1  docs/kit-ia-invencible/2-COMO-FUNCIONA-LA-IA.md
+9556580356a82cdb2a68c04b54eb5a331bb172a3cf2c4b3866990ae55489e01c  docs/kit-ia-invencible/2-COMO-FUNCIONA-LA-IA.md
 5e81e7d40cbd4647db5af1b966ed277c4663b720733b691206c6b9ea86cfbee9  docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md
 e4831b0bab4bb65642eeac64b5adaf7db5ada3f879cd69c1a3298634d7ce32ce  docs/kit-ia-invencible/README.md
 3ae3fdbffa06f00ddf46f0560e2190e33c1cf8af52bcdae904f9b0d52db40118  docs/kit-ia-invencible/codigo/adapter.mjs
@@ -25,7 +25,7 @@ dbc52834c9a0f1302ca642631122c39e786cc2cf2ef22f2472b3824de76f63d8  docs/kit-ia-in
 e23f2167933b527ad3fd107dcc7be5edfb7169c5f590aa5e1e306d113f6764d5  docs/kit-ia-invencible/codigo/selftest.mjs
 69180e85926bd2b6ad7336b5c5e25d7d769dba15ebc8c60cf0a680fa85ce7369  docs/kit-ia-invencible/codigo/serve.mjs
 671b94d3902f41ef600ba7bb2971d88112f375d2d5253584b436f12b5e1324bd  docs/kit-ia-invencible/codigo/tablas.mjs
-e673d69cfa546f1bf4b766950bee6befe6d71c5aa6bb718fb83faedafbe244e6  docs/kit-ia-invencible/codigo/tablebase.mjs
+a38b46a712adb61176a976d822aed05f76e8dc03bcc59327b93d1b3bfdb427e6  docs/kit-ia-invencible/codigo/tablebase.mjs
 640ca38ed8cd18ec7754b5a532061a4daff2cdb80649db0469b95ed73ec0161c  docs/kit-ia-invencible/codigo/traer-tabla.sh
 b88080e7dfefb3e6de8d466a1d4a5ef2b548347549f1612abe02357a9256baf5  docs/kit-ia-invencible/codigo/verify.mjs
 70464ef3382985fc4225682271a3724ae82396bfcce2cf3f10de7c8c0e89e291  docs/kit-ia-invencible/codigo/worker.mjs
