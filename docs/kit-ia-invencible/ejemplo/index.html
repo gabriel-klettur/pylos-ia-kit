@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pylos contra la IA invencible</title>
+<link rel="stylesheet" href="../movil.css">
+<style>
+  body { padding-top: 8px; max-width: 420px; }
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #estado { margin: 10px 0; min-height: 3em; font-weight: 600; }
+  /* Los cuatro niveles caben en la pantalla de un móvil de 320 px o más. */
+  #tablero { --c: min(46px, 12.4vw); display: grid; grid-template-columns: auto auto; gap: 10px; justify-content: center; align-items: center; justify-items: center; }
+  .nivel { display: grid; gap: 4px; padding: 7px; background: #8a5a2b; border-radius: 10px; }
+  .nivel:nth-child(4) { order: 1; } .nivel:nth-child(2) { order: 2; } .nivel:nth-child(3) { order: 3; }
+  .nivel button { width: var(--c); height: var(--c); min-height: 0; padding: 0; border-radius: 50%; border: 2px solid #0004; }
+  .nivel .vacia { background: #b98a55; } .nivel .lejos { opacity: .35; }
+  .nivel .blancas { background: #f4ead8; } .nivel .negras { background: #33241a; }
+  .nivel .elegida { outline: 3px solid #2a7de1; }
+  #terminar { width: 100%; margin-top: 10px; }
+  #aviso { color: #b00020; min-height: 1.4em; margin: 8px 0; }
+</style>
+<div class="opciones">
+  <select id="color" aria-label="Tu color"><option value="negras">Juegas segundo</option><option value="blancas">Empiezas tú</option></select>
+  <select id="nivel" aria-label="Nivel"><option value="easy">Fácil</option><option value="medium">Medio</option><option value="hard">Difícil</option><option value="invincible" selected>Invencible</option></select>
+  <button id="nueva">Partida nueva</button>
+  <button id="deshacer">Deshacer</button>
+</div>
+<p id="estado" aria-live="polite"></p>
+<div id="tablero"></div>
+<button id="terminar">Terminar recuperación</button>
+<p id="aviso"></p>
+<details><summary>Cómo se juega</summary>
+<p>Toca una casilla vacía para colocar una bola. Para subir una tuya, tócala y después toca el destino. Al formar un cuadrado de tu color, toca 1 o 2 bolas tuyas para recuperarlas. Gana quien pone su bola en la cima. En este ejemplo las líneas no cuentan. Empiezan siempre las blancas.</p>
+</details>
+<script type="module" src="ui.js"></script>
+</html>

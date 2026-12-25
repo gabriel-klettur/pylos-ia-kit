@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tareas de la IA de Pylos</title>
+<link rel="stylesheet" href="movil.css">
+<style>
+  label { display: block; margin: 16px 0 4px; font-weight: 600; }
+  input { width: 100%; }
+  ol { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .boton[aria-disabled=true] { opacity: .45; pointer-events: none; }
+  .boton b { min-width: 2em; }
+</style>
+<h1>Tareas</h1>
+<p>Cada botón abre la app de Claude con la tarea ya escrita. Solo tienes que enviarla. Haz una, fusiona sus cambios y pasa a la siguiente.</p>
+<label for="repo">Tu repositorio de GitHub</label>
+<input id="repo" placeholder="usuario/nombre" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url">
+<ol id="tareas"></ol>
+<script type="module">
+const TAREAS = ['Reconocer el proyecto', 'Averiguar las reglas', 'Decidir las reglas', 'Publicar el juego', 'Copiar el código de la IA',
+  'Elegir y comprobar la tabla', 'Conectar la IA', 'Que la IA juegue', 'Empate por repetición', 'Niveles de dificultad', 'Comprobación final'];
+const repo = document.querySelector('#repo'), lista = document.querySelector('#tareas');
+// En https://usuario.github.io/nombre/ el repositorio se deduce de la dirección.
+const usuario = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1], nombre = location.pathname.split('/')[1];
+const deducido = usuario && nombre && nombre !== 'pylos-ia-kit' ? `${usuario}/${nombre}` : '';
+const guardar = (v) => { try { localStorage.setItem('repo', v); } catch { /* navegación privada */ } };
+const guardado = () => { try { return localStorage.getItem('repo'); } catch { return null; } };
+repo.value = deducido || guardado() || '';
+function pintar() {
+  const valor = repo.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/(\.git)?\/*$/, ''), ok = /^[\w.-]+\/[\w.-]+$/.test(valor);
+  if (ok) guardar(valor);
+  lista.replaceChildren(...TAREAS.map((texto, n) => {
+    const li = document.createElement('li'), a = document.createElement('a'), num = document.createElement('b');
+    num.textContent = n;
+    a.className = 'boton';
+    a.append(num, texto);
+    if (ok) a.href = `https://claude.ai/code/new?repo=${valor}&model=claude-opus-5-6&q=${encodeURIComponent(`/tarea ${n}`)}`;
+    else a.setAttribute('aria-disabled', 'true');
+    li.append(a);
+    return li;
+  }));
+}
+repo.oninput = pintar;
+pintar();
+</script>
+</html>

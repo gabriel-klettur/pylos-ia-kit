@@ -1,0 +1,4 @@
+# Las tablas pesan cientos de MB: no deben entrar en Git.
+*.bin
+# Capturas de prueba de captura.mjs
+captura*.png

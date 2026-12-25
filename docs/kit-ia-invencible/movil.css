@@ -1,0 +1,13 @@
+/* Estilo común de las páginas del kit, pensado para el móvil. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { font: 17px/1.5 system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); color: #222; background: #faf7f2; }
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 8px 0; }
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+a { color: #8a4b12; }
+button, select, input, .boton { font: inherit; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid #b9a893; background: #fff; color: #222; touch-action: manipulation; }
+.principal, .boton { background: #8a4b12; border-color: #8a4b12; color: #fff; }
+.boton { display: flex; align-items: center; text-decoration: none; }
+button:disabled { opacity: .45; }
+ul#lista { list-style: none; padding: 0; overflow-wrap: anywhere; }
+ul#lista li { padding: 10px 0; border-bottom: 1px solid #e6dccd; }
