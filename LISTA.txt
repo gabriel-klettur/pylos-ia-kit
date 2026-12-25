@@ -1,10 +1,10 @@
 2a9137efed0f3f9656f5049fbfc7d507238df2617f677fd03dab865c1d08f3f6  .claude/settings.json
 9d4f1589f96760d994c2236143552d194805d9a3daa4d8659adfe175f0fda225  .claude/skills/tarea/SKILL.md
-57d558e2221440564867d47817f00b526079ffd4da8acfae5b758fd567a92ec6  CLAUDE.md
+093ee5642c5e9ae6a9d55cc43391162beeaca7b56649d71a0e2306fb04e6c547  CLAUDE.md
 acc97e6e8af7b2134619a9f0abb1df198334018a0beff436fe919b77b89886b7  docs/kit-ia-invencible/.gitignore
 2161555bb961ad85bcc474a8be51c9ee600a75955b6fbd9373506ec8c18f7b48  docs/kit-ia-invencible/1-REGLAS-Y-MODELO.md
-9556580356a82cdb2a68c04b54eb5a331bb172a3cf2c4b3866990ae55489e01c  docs/kit-ia-invencible/2-COMO-FUNCIONA-LA-IA.md
-bab26be7b93df5c3f82ac66a64f04d0c9b08c1c55f4be177fe2c65bcaef92256  docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md
+f60df7678f831526c2753a59d76c933f17beb39154fc8ba8a4525435debae222  docs/kit-ia-invencible/2-COMO-FUNCIONA-LA-IA.md
+ea51c0e9837b8d334aef61e9d7686bdcfe0dfd7843a45fd1f3cc8b459f38b63b  docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md
 e4831b0bab4bb65642eeac64b5adaf7db5ada3f879cd69c1a3298634d7ce32ce  docs/kit-ia-invencible/README.md
 3ae3fdbffa06f00ddf46f0560e2190e33c1cf8af52bcdae904f9b0d52db40118  docs/kit-ia-invencible/codigo/adapter.mjs
 ccad685d2eee27a603865ffce18c555e1706e044b07c07816204ed85fb309855  docs/kit-ia-invencible/codigo/api.mjs
@@ -18,7 +18,7 @@ f554480fc0af6af543086af6ed02f576e70fec4937b209fe1181994461f5444a  docs/kit-ia-in
 06f088b0ad877687a15ddde3d235a91b0d9457ed0a8084d0d7f346e964e01907  docs/kit-ia-invencible/codigo/match.mjs
 38cab2475785773a7758ddb90d9db5a76e5605d206f4f603825f4c4440bbedbb  docs/kit-ia-invencible/codigo/open-table.mjs
 d6993df42f183b5727217fa015ea85254917de5e57053b215316584e163e5ab5  docs/kit-ia-invencible/codigo/pack.mjs
-c63430f080571d68935fbfeb5169b2f856f56690c1bf0b7712ff48c93c3ea81e  docs/kit-ia-invencible/codigo/panel.mjs
+8ab647daf9a718d56720b7036b45d7ce9a1f0ddcd8ae2bfc065504eea57c014b  docs/kit-ia-invencible/codigo/panel.mjs
 e96d2f2211cad6ecf9f9115d49b4f4e38d0276ba8f3f68bca4aea6994fbee2fa  docs/kit-ia-invencible/codigo/plantilla-adaptador.mjs
 dbc52834c9a0f1302ca642631122c39e786cc2cf2ef22f2472b3824de76f63d8  docs/kit-ia-invencible/codigo/player.mjs
 985555d0a9e0384f3e2d0885398ed6c8227daa82a4014d59c75b4b48334a1872  docs/kit-ia-invencible/codigo/pylos_solver.cpp
@@ -28,9 +28,9 @@ e23f2167933b527ad3fd107dcc7be5edfb7169c5f590aa5e1e306d113f6764d5  docs/kit-ia-in
 a38b46a712adb61176a976d822aed05f76e8dc03bcc59327b93d1b3bfdb427e6  docs/kit-ia-invencible/codigo/tablebase.mjs
 640ca38ed8cd18ec7754b5a532061a4daff2cdb80649db0469b95ed73ec0161c  docs/kit-ia-invencible/codigo/traer-tabla.sh
 b88080e7dfefb3e6de8d466a1d4a5ef2b548347549f1612abe02357a9256baf5  docs/kit-ia-invencible/codigo/verify.mjs
-70464ef3382985fc4225682271a3724ae82396bfcce2cf3f10de7c8c0e89e291  docs/kit-ia-invencible/codigo/worker.mjs
+81fe3f0c7fbe7585105e0544cca89d2ddf45dcea33948c3f7f6c630edbb1bd30  docs/kit-ia-invencible/codigo/worker.mjs
 3702a4c947056734a21b4de15d1623cdfae2deda19279e45c1a619f74bae230a  docs/kit-ia-invencible/comprobar.html
-51e38e3262ed0b2bcf57a03ccf02ddeab2f82c8eb78e382918d2e4507e9e3756  docs/kit-ia-invencible/comprobar.js
+7d0e923092d461957f8f9aaef7e8203856b8670ad86303cb3c3254ba39b6d1af  docs/kit-ia-invencible/comprobar.js
 f4d6acd19e42bc59ef565753412959070163157dddc047d0750b7d8686ab24b6  docs/kit-ia-invencible/ejemplo/index.html
 3f376cae340b97287ed129c25714e12af942e643901b42e40bbcce50c598032f  docs/kit-ia-invencible/ejemplo/juego.js
 a2d93b9e3c659c4d93ee86ed3381d52830dac3d5cc811151ea76b7ff49df444a  docs/kit-ia-invencible/ejemplo/jugada-ia.js

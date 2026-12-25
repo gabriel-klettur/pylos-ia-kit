@@ -82,7 +82,7 @@ function navegador() {
     escribir(true, 'Navegador compatible');
     return true;
   } catch {
-    escribir(false, 'Navegador demasiado antiguo: actualiza el móvil o usa otro navegador');
+    escribir(false, 'Navegador demasiado antiguo. En iPhone, actualiza iOS; en Android, actualiza Chrome');
     return false;
   }
 }

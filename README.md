@@ -7,12 +7,14 @@ Antonio: esto pone en tu juego de Pylos una IA que ya está **calculada**. No ha
 ## 1. Pruébala ahora
 
 - [Jugar contra la IA](https://gabriel-klettur.github.io/pylos-ia-kit/docs/kit-ia-invencible/ejemplo/)
-- [Comprobar que funciona en tu móvil](https://gabriel-klettur.github.io/pylos-ia-kit/docs/kit-ia-invencible/comprobar.html): toca **Empezar** y espera a **TODO CORRECTO**.
+- [Comprobar que funciona en tu iPhone](https://gabriel-klettur.github.io/pylos-ia-kit/docs/kit-ia-invencible/comprobar.html): toca **Empezar** y espera a **TODO CORRECTO**. Tarda menos de un minuto.
+
+Este repositorio trae solo la IA. Al ponerla en tu juego no se cambian tus reglas ni tu diseño.
 
 ## 2. Prepara las cuentas (una sola vez)
 
 1. Crea una cuenta gratuita en [github.com](https://github.com/signup), si no la tienes.
-2. Abre la app de Claude y toca **Code**. Si las pestañas solo tienen iconos, es el cuadrado con `< >`. También puedes entrar por [claude.ai/code/new](https://claude.ai/code/new).
+2. Abre la app de Claude (necesita iOS 18 o posterior) y toca **Code**. Si las pestañas solo tienen iconos, es el cuadrado con `< >`. También puedes entrar por [claude.ai/code/new](https://claude.ai/code/new).
 3. Cuando te lo pida, conecta GitHub y acepta el permiso. Si no te lo pide en la app, abre [claude.ai/code](https://claude.ai/code) en el navegador del móvil.
 4. Instala la [app de Claude en GitHub](https://github.com/apps/claude/installations/new) si tu repositorio es privado.
 
@@ -39,8 +41,8 @@ Claude tarda un rato. Puedes guardar el móvil: la conversación sigue sola. Sol
 ## 4. Acepta los cambios y juega
 
 1. Claude termina y te da el enlace a un **pull request**, que es la propuesta de cambios. Si no te lo da, toca **Create PR** en la conversación o pídeselo. Lee su mensaje antes de seguir: si hay que cambiar algún ajuste en GitHub, te dice cuál y en qué orden. Es una sola vez.
-2. Ábrelo y toca **Merge pull request** y luego **Confirm merge**. Con eso los cambios entran en tu juego.
-3. Espera un par de minutos y abre tu juego. Si añades `#ia` al final de la dirección, abajo aparece una línea que dice si la IA funciona.
+2. Ábrelo en Safari y toca **Merge pull request** y luego **Confirm merge**. Con eso los cambios entran en tu juego.
+3. Espera un par de minutos y abre tu juego en una **pestaña privada** de Safari: la normal puede enseñarte la versión anterior durante diez minutos. Si añades `#ia` al final de la dirección, abajo aparece una línea que dice si la IA funciona.
 4. Juega dos partidas: una empezando tú y otra empezando la IA.
 
 Si algo va mal, toca esa línea, después **Copiar para Claude**, y pégalo en la conversación.
@@ -67,7 +69,7 @@ No es una opinión: están calculadas todas las posiciones posibles del juego. L
 
 Este apartado es para la sesión de Claude Code que trabaja en el repositorio del juego de Antonio. Haz esto solo si él te ha pedido poner esta IA en su proyecto.
 
-Antonio trabaja solo desde el móvil: no tiene terminal ni ordenador. Ejecuta tú todos los comandos, pregúntale solo lo que no puedas decidir y contéstale corto.
+Antonio trabaja solo desde un iPhone: no tiene terminal ni ordenador. Quiere mejorar solo la IA: no cambies las reglas, el diseño ni otras partes de su juego. Ejecuta tú todos los comandos, pregúntale solo lo que no puedas decidir y contéstale corto.
 
 1. **Comprueba dónde estás.** El proyecto abierto tiene que ser el del juego de Pylos de Antonio. Si no hay ningún repositorio abierto, o es otro, dile que empiece una conversación nueva en **Code** eligiendo el suyo, y para.
 2. **Instala el kit**, salvo que ya exista `docs/kit-ia-invencible/` en el proyecto. Descarga el instalador y léelo. Copia archivos de texto de este repositorio en `docs/kit-ia-invencible/` y `.claude/skills/tarea/`, comprueba sus huellas, añade un apartado a `CLAUDE.md`, crea `.claude/settings.json` si no existe (solo modelo y esfuerzo) y ejecuta la prueba del kit con Node. No toca el juego:

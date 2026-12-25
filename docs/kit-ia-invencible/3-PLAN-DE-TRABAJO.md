@@ -14,9 +14,9 @@ Claude trabaja en una máquina en la nube, sube los cambios a GitHub y Antonio l
 Estas normas son para Claude y valen en todas las tareas:
 
 1. Antonio es el dueño del proyecto. Las reglas del juego, lo que se publica y lo que se borra lo decide él: pregúntale.
-2. **Antonio solo tiene un móvil.** No puede ejecutar comandos, abrir `localhost` ni ver la consola del navegador. Todos los comandos los ejecutas tú. Solo ve el juego en su dirección pública, después de fusionar los cambios.
+2. **Antonio solo tiene un iPhone.** No puede ejecutar comandos, abrir `localhost` ni ver la consola del navegador. Todos los comandos los ejecutas tú. Solo ve el juego en su dirección pública, después de fusionar los cambios.
 3. Contesta corto: el resultado primero, sin tablas anchas ni bloques largos de código. Haz las preguntas de una en una, con opciones numeradas. Escribe los enlaces completos para que pueda tocarlos.
-4. Haz solo lo pedido. Si es una tarea suelta, no empieces la siguiente.
+4. **Toca solo la IA**, que es lo que Antonio quiere mejorar. No cambies las reglas, el diseño, los textos ni otras partes del juego. Añade únicamente lo que la IA necesita: su conexión, el selector de quién empieza y el de nivel, el aviso cuando juega sin tabla y el empate por repetición. Usa para ellos el estilo que ya tiene el juego. Si ves otra cosa mejorable, dila en una frase y no la toques. Si es una tarea suelta, no empieces la siguiente.
 5. No modifiques los archivos del kit. Cópialos tal cual. Si crees que uno tiene un fallo, demuéstralo con una comprobación que falle y pregunta antes de tocarlo.
 6. No conviertas el kit a TypeScript ni a otro estilo. Si el proyecto usa TypeScript, importa los `.mjs` directamente (`allowJs: true`) o añade un archivo de tipos aparte.
 7. No recortes la lista de jugadas ni añadas azar para "dar variedad".
@@ -24,6 +24,21 @@ Estas normas son para Claude y valen en todas las tareas:
 9. No subas tablas a Git. Los archivos `.bin` se descargan fuera del proyecto, con `traer-tabla.sh`.
 10. Si Antonio ya ha contestado algo en "Decisiones de Antonio" de `ESTADO.md`, no se lo vuelvas a preguntar. Lo apuntado como `supuesto` no es una respuesta. Si puedes terminar la tarea sin su respuesta, termínala, haz una sola pregunta al final y apunta la respuesta cuando llegue. Espera solo cuando la tarea dependa de ella.
 11. `KIT/ejemplo/` es un juego completo con la IA conectada. Úsalo como modelo en las tareas 1 y 6-9, sin copiar sus reglas.
+
+### Antonio usa un iPhone
+
+La app de Claude exige iOS 18, así que su Safari es la versión 18 o una posterior. La IA, el panel y las tablas ya están probados con ese motor. Lo que tú añadas al juego, no: `captura.mjs` usa Chrome. Por eso:
+
+- Usa botones y listas normales (`<button>`, `<select>`). En iPhone, un `<div>` o `<span>` sin `cursor: pointer` puede no responder al toque.
+- Pon letra de 16 píxeles o más en `<select>` e `<input>`. Con menos, Safari amplía la página al tocarlos.
+- No dependas de pasar el ratón por encima, del doble clic ni de arrastrar.
+- No uses funciones recientes de JavaScript o CSS sin comprobar que Safari 18 las tiene.
+- No fijes nada al borde inferior sin `env(safe-area-inset-bottom)`: ahí está la barra de inicio del iPhone.
+
+Cuando le mandes a mirar algo:
+
+- Safari puede enseñar la versión anterior hasta diez minutos después de publicar. Dile que abra el juego en una **pestaña privada** si no ve los cambios.
+- Los ajustes de GitHub Pages no están en la app de GitHub. Si el enlace se le abre en esa app, tiene que copiarlo y pegarlo en Safari.
 
 ### Al empezar cada tarea
 
@@ -389,7 +404,7 @@ Todo esto está hecho en `KIT/ejemplo/ui.js` y `KIT/ejemplo/jugada-ia.js`. La ú
 
 **Objetivo:** que el jugador pueda elegir.
 
-1. Añade un selector con `easy`, `medium`, `hard` e `invincible`, con los nombres que quiera Antonio. Todos los botones de la página, también los que ya había, deben medir al menos 44 píxeles de alto. Las casillas del tablero pueden ser algo menores en pantallas estrechas.
+1. Añade un selector con `easy`, `medium`, `hard` e `invincible`, con los nombres que quiera Antonio. Los controles que añadas deben medir al menos 44 píxeles de alto. No cambies los que ya había.
 2. Pasa el nivel elegido a `pedirJugada(..., { level })`. El cambio puede aplicarse en la siguiente jugada; no hace falta empezar otra partida.
 3. Si con tus reglas pierde quien empieza (apartado 1.2 de `1-REGLAS-Y-MODELO.md`), pregunta a Antonio si en el nivel invencible debe empezar siempre la persona.
 4. Si en alguna jugada del nivel invencible `source` no es `table`, avisa al jugador de que la IA juega sin conexión y puede fallar.
@@ -491,7 +506,7 @@ También se puede calcular en la máquina de la nube, que tiene compilador y mem
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| Antonio no ve los cambios en el móvil | Falta fusionar el pull request, o la publicación aún no ha terminado | Fusionar, esperar dos minutos y recargar |
+| Antonio no ve los cambios en el móvil | Falta fusionar el pull request, o la publicación aún no ha terminado | Fusionar, esperar dos minutos y abrir el juego en una pestaña privada de Safari: la normal puede guardar la versión anterior hasta diez minutos |
 | No hay pestaña Code en la app | App antigua u otra cuenta | Actualizar la app y entrar con la cuenta de Claude Pro |
 | `CONNECT tunnel failed, response 403` en la nube | Esa página no está permitida desde la nube | Usa `traer-tabla.sh` y `--tablas` en lugar de la URL de `github.io` |
 | La IA pierde partidas en el nivel invencible | El panel cuenta jugadas `search` jugando solo en ese nivel: no lee la tabla | Mira el motivo en el panel |

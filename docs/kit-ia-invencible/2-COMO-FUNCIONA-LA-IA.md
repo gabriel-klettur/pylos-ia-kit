@@ -143,7 +143,7 @@ const v = await tb.value(me, op);                  // 0, impar o par
 
 Si el servidor ignora `Range` y responde `200` en lugar de `206`, lanza un error a propósito: sin esa comprobación descargaría un archivo entero por consulta.
 
-Los móviles pierden la red a ratos, y GitHub Pages deja de vez en cuando un archivo sin contestar mientras llena su caché. Por eso, si una descarga falla o no ha terminado en 4 segundos, se pide también a una segunda dirección y vale la primera respuesta. Si la tabla está en `USUARIO.github.io`, la segunda dirección es el mismo archivo en `raw.githubusercontent.com`; en otro sitio, se repite la misma. Nunca se espera más de 20 segundos en total. Si aun así falla, esa jugada la decide el buscador, la respuesta lleva el motivo en `error` y la siguiente jugada vuelve a intentar leer la tabla.
+Los móviles pierden la red a ratos, y GitHub Pages deja de vez en cuando un archivo sin contestar mientras llena su caché. Por eso, si una descarga falla o no ha terminado en 4 segundos, se pide también a una segunda dirección y vale la primera respuesta. Si la tabla está en `USUARIO.github.io`, la segunda dirección es el mismo archivo en `raw.githubusercontent.com`; en otro sitio, se repite la misma. Nunca se espera más de 20 segundos en total. Si aun así falla, esa jugada la decide el buscador, la respuesta lleva el motivo en `error` y la siguiente jugada vuelve a intentar leer la tabla. Lo mismo ocurre si la tabla no se pudo abrir al empezar, por ejemplo porque el jugador cambió de aplicación mientras cargaba: cada jugada lo intenta otra vez.
 
 ### Dónde están las tablas (`tablas.mjs`)
 
@@ -250,6 +250,6 @@ Son errores fáciles de cometer al programar una IA de Pylos sin este kit:
 | Tiempo por jugada, servidor local | 836 ms la más lenta, con el ordenador ocupado en otros cálculos |
 | Partida más larga en las pruebas | 40 jugadas |
 | Buscador de reserva, 1 hilo | unos 370.000 nodos por segundo; profundidad 9 en 2 s |
-| Pruebas en navegador | Edge y WebKit, el motor de Safari, con tamaño de móvil y la tabla en otro dominio. No se ha probado en un teléfono físico |
+| Pruebas en navegador | WebKit, el motor de Safari, en las versiones 17.4, 18.2 y la más reciente, y Edge; con tamaño de móvil y las tablas publicadas. No se ha probado en un teléfono físico: para eso está `comprobar.html` |
 
 El solver se ha probado en Windows (MSVC) y en Linux (g++ 13), también en su modo portátil, sin instrucciones especiales del procesador. Las tres tablas de reglas infantiles son idénticas byte a byte. En Mac no se ha probado; el código está preparado para compilar allí.

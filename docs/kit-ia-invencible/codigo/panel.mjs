@@ -44,7 +44,7 @@ function pintar() {
   if (!caja) {
     caja = document.createElement('div');
     caja.id = 'panel-ia';
-    caja.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;padding:2px 12px;border-radius:10px;' +
+    caja.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;padding:2px 12px;border-radius:10px;' +
         'background:#1b1b1b;color:#fff;font:13px/1.4 system-ui;max-height:60vh;overflow:auto';
     const plegar = document.createElement('button'), detalle = document.createElement('div'),
           texto = document.createElement('div'), copiar = document.createElement('button');
