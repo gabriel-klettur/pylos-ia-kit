@@ -2,6 +2,8 @@
 
 Antonio: esto pone en tu juego de Pylos una IA que ya está **calculada**. No hay que entrenar nada ni usar un ordenador. Se hace con la pestaña **Code** de la app de Claude: Claude trabaja en una máquina en la nube, guarda los cambios en GitHub y tú los ves en tu móvil.
 
+> **¿Eres Claude y Antonio te ha pedido que leas este repositorio?** Ve al apartado [Instrucciones para Claude](#instrucciones-para-claude).
+
 ## 1. Pruébala ahora
 
 - [Jugar contra la IA](https://gabriel-klettur.github.io/pylos-ia-kit/docs/kit-ia-invencible/ejemplo/)
@@ -18,14 +20,14 @@ Antonio: esto pone en tu juego de Pylos una IA que ya está **calculada**. No ha
 
 **Si tu juego ya está en GitHub:**
 
-1. Toca [este enlace](https://claude.ai/code/new?model=claude-opus-5-6&q=Soy%20Antonio%20y%20trabajo%20solo%20desde%20el%20m%C3%B3vil.%20Pon%20la%20IA%20invencible%20en%20mi%20Pylos%2C%20de%20principio%20a%20fin.%201%29%20Descarga%20en%20%2Ftmp%20el%20archivo%20https%3A%2F%2Fraw.githubusercontent.com%2Fgabriel-klettur%2Fpylos-ia-kit%2Fmain%2Finstalar.sh%2C%20l%C3%A9elo%20y%2C%20si%20solo%20copia%20el%20kit%2C%20ejec%C3%BAtalo%20con%20bash%20desde%20la%20ra%C3%ADz%20de%20este%20proyecto.%202%29%20Lee%20.claude%2Fskills%2Ftarea%2FSKILL.md%20y%20sigue%20su%20apartado%20%22Hacerlo%20todo%22.%20Preg%C3%BAntame%20solo%20lo%20que%20no%20puedas%20decidir%20y%20crea%20un%20%C3%BAnico%20pull%20request%20al%20final.). Abre Claude con el mensaje ya escrito.
-2. Elige **tu repositorio** debajo del cuadro de texto y envía el mensaje.
-
-El mensaje, por si prefieres copiarlo en una conversación nueva de **Code** (en el chat normal no funciona):
+1. En **Code** (en el chat normal no funciona), empieza una conversación nueva y elige **tu repositorio** debajo del cuadro de texto.
+2. Pega este mensaje y envíalo:
 
 ```text
-Soy Antonio y trabajo solo desde el móvil. Pon la IA invencible en mi Pylos, de principio a fin. 1) Descarga en /tmp el archivo https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main/instalar.sh, léelo y, si solo copia el kit, ejecútalo con bash desde la raíz de este proyecto. 2) Lee .claude/skills/tarea/SKILL.md y sigue su apartado "Hacerlo todo". Pregúntame solo lo que no puedas decidir y crea un único pull request al final.
+Lee el repositorio https://github.com/gabriel-klettur/pylos-ia-kit y sigue las instrucciones para Claude de su README para poner esa IA en nuestro proyecto Pylos, de principio a fin.
 ```
+
+También puedes tocar [este enlace](https://claude.ai/code/new?model=claude-opus-5-6&q=Lee%20el%20repositorio%20https%3A%2F%2Fgithub.com%2Fgabriel-klettur%2Fpylos-ia-kit%20y%20sigue%20las%20instrucciones%20para%20Claude%20de%20su%20README%20para%20poner%20esa%20IA%20en%20nuestro%20proyecto%20Pylos%2C%20de%20principio%20a%20fin.), que abre Claude con el mensaje ya escrito. Comprueba que el repositorio elegido es el tuyo antes de enviarlo.
 
 **Si tu juego no está en GitHub** (lo tienes en un chat, en un artefacto o en un archivo):
 
@@ -61,3 +63,28 @@ Si algo va mal, toca esa línea, después **Copiar para Claude**, y pégalo en l
 - **Con recuperación opcional, o solo con cuadrados:** no pierde nunca si juega segunda. Si empieza, solo podría ganarle alguien que jugara decenas de turnos sin un solo error.
 
 No es una opinión: están calculadas todas las posiciones posibles del juego. La explicación completa está en [docs/kit-ia-invencible](docs/kit-ia-invencible/README.md).
+
+## Instrucciones para Claude
+
+Este apartado es para la sesión de Claude Code que trabaja en el repositorio del juego de Antonio. Haz esto solo si él te ha pedido poner esta IA en su proyecto.
+
+Antonio trabaja solo desde el móvil: no tiene terminal ni ordenador. Ejecuta tú todos los comandos, pregúntale solo lo que no puedas decidir y contéstale corto.
+
+1. **Comprueba dónde estás.** El proyecto abierto tiene que ser el del juego de Pylos de Antonio. Si no hay ningún repositorio abierto, o es otro, dile que empiece una conversación nueva en **Code** eligiendo el suyo, y para.
+2. **Instala el kit**, salvo que ya exista `docs/kit-ia-invencible/` en el proyecto. Descarga el instalador y léelo. Solo copia archivos de texto de este repositorio, comprueba sus huellas y añade un apartado a `CLAUDE.md`:
+
+   ```bash
+   curl -fsSL -o /tmp/instalar.sh https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main/instalar.sh
+   cat /tmp/instalar.sh
+   ```
+
+   Después ejecútalo desde la raíz del proyecto de Antonio:
+
+   ```bash
+   bash /tmp/instalar.sh
+   ```
+
+3. **Sigue el plan.** Lee `.claude/skills/tarea/SKILL.md`, que acaba de copiarse, y haz lo que dice su apartado "Hacerlo todo". Si Antonio ha pedido solo una parte, usa "Una sola tarea".
+4. **Termina con un único pull request** y el mensaje final que pide el plan.
+
+No hace falta clonar este repositorio ni leerlo entero: el instalador trae todo lo necesario. Los archivos sueltos se pueden leer en `https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main/RUTA`. Las tablas ya calculadas están en [pylos-ia-tablas](https://github.com/gabriel-klettur/pylos-ia-tablas) y el juego las lee por internet: no las copies en el proyecto.
