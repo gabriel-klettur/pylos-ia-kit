@@ -30,4 +30,4 @@ if command -v node >/dev/null; then
 else
   echo "AVISO: falta Node.js 22; sin él no se pueden hacer las comprobaciones"
 fi
-echo "KIT INSTALADO. Sube los cambios, crea el pull request y, cuando esté fusionado, escribe /tarea 0"
+echo "KIT INSTALADO. El plan se sigue con la skill .claude/skills/tarea/SKILL.md: todo seguido o tarea a tarea"

@@ -13,7 +13,7 @@ Este proyecto añade una IA invencible a un juego de Pylos. El dueño es Antonio
 
 **Forma de trabajar:**
 
-- Si escribe `/tarea N` o "haz la tarea N", usa la skill `tarea`. El plan está en `docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md` y lo ya hecho en `docs/kit-ia-invencible/ESTADO.md`.
+- Si escribe `/tarea todo`, `/tarea N`, "hazlo todo" o "haz la tarea N", usa la skill `tarea`. El plan está en `docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md` y lo ya hecho en `docs/kit-ia-invencible/ESTADO.md`.
 - No modifiques los archivos del kit ni subas tablas (`*.bin`) a Git.
 - Para ver el juego usa `node docs/kit-ia-invencible/codigo/captura.mjs`. Desde la nube no se puede entrar en `github.io`; las tablas se descargan con `docs/kit-ia-invencible/codigo/traer-tabla.sh`.
 <!-- kit-ia-pylos:fin -->

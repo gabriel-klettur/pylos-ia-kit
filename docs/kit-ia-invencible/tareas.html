@@ -12,7 +12,7 @@
   .boton b { min-width: 2em; }
 </style>
 <h1>Tareas</h1>
-<p>Cada botón abre la app de Claude con la tarea ya escrita. Solo tienes que enviarla. Haz una, fusiona sus cambios y pasa a la siguiente.</p>
+<p>Cada botón abre la app de Claude con el mensaje ya escrito. Solo tienes que enviarlo. Lo normal es <b>Hacerlo todo</b>. Si vas por partes, haz una tarea, acepta sus cambios y pasa a la siguiente.</p>
 <label for="repo">Tu repositorio de GitHub</label>
 <input id="repo" placeholder="usuario/nombre" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url">
 <ol id="tareas"></ol>
@@ -29,9 +29,9 @@ repo.value = deducido || guardado() || '';
 function pintar() {
   const valor = repo.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/(\.git)?\/*$/, ''), ok = /^[\w.-]+\/[\w.-]+$/.test(valor);
   if (ok) guardar(valor);
-  lista.replaceChildren(...TAREAS.map((texto, n) => {
+  lista.replaceChildren(...[['todo', 'Hacerlo todo'], ...TAREAS.map((texto, n) => [n, texto])].map(([n, texto]) => {
     const li = document.createElement('li'), a = document.createElement('a'), num = document.createElement('b');
-    num.textContent = n;
+    num.textContent = n === 'todo' ? '★' : n;
     a.className = 'boton';
     a.append(num, texto);
     if (ok) a.href = `https://claude.ai/code/new?repo=${valor}&model=claude-opus-5-6&q=${encodeURIComponent(`/tarea ${n}`)}`;

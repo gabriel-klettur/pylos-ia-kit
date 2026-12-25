@@ -1,8 +1,13 @@
 # 3. Plan de trabajo desde el móvil
 
-Once tareas cortas, de la 0 a la 10. Cada una tiene un objetivo, unos pasos y una comprobación con la salida que debe dar. Haz **una por conversación** y en orden.
+Once tareas cortas, de la 0 a la 10, en orden. Cada una tiene un objetivo, unos pasos y una comprobación con la salida que debe dar.
 
-Antonio escribe `/tarea 3` (o el número que toque) en la pestaña **Code** de la app de Claude. Claude trabaja en una máquina en la nube, sube los cambios a GitHub y Antonio los ve en su móvil cuando los fusiona.
+Se pueden hacer de dos formas, siempre desde la pestaña **Code** de la app de Claude:
+
+- **Todo seguido**, con `/tarea todo`. Claude encadena las tareas y crea un solo pull request al final. Es lo normal.
+- **De una en una**, con `/tarea 3` o el número que toque, una por conversación. Sirve para repetir una parte o si algo se complica.
+
+Claude trabaja en una máquina en la nube, sube los cambios a GitHub y Antonio los ve en su móvil cuando los fusiona.
 
 ## Normas
 
@@ -11,7 +16,7 @@ Estas normas son para Claude y valen en todas las tareas:
 1. Antonio es el dueño del proyecto. Las reglas del juego, lo que se publica y lo que se borra lo decide él: pregúntale.
 2. **Antonio solo tiene un móvil.** No puede ejecutar comandos, abrir `localhost` ni ver la consola del navegador. Todos los comandos los ejecutas tú. Solo ve el juego en su dirección pública, después de fusionar los cambios.
 3. Contesta corto: el resultado primero, sin tablas anchas ni bloques largos de código. Haz las preguntas de una en una, con opciones numeradas. Escribe los enlaces completos para que pueda tocarlos.
-4. Haz solo la tarea pedida. No empieces la siguiente.
+4. Haz solo lo pedido. Si es una tarea suelta, no empieces la siguiente.
 5. No modifiques los archivos del kit. Cópialos tal cual. Si crees que uno tiene un fallo, demuéstralo con una comprobación que falle y pregunta antes de tocarlo.
 6. No conviertas el kit a TypeScript ni a otro estilo. Si el proyecto usa TypeScript, importa los `.mjs` directamente (`allowJs: true`) o añade un archivo de tipos aparte.
 7. No recortes la lista de jugadas ni añadas azar para "dar variedad".
@@ -32,6 +37,22 @@ Estas normas son para Claude y valen en todas las tareas:
 3. Escribe a Antonio, en menos de diez líneas: qué has hecho, qué ha salido en la comprobación, el enlace al pull request y qué tiene que mirar en el móvil al fusionarlo. Si no hay nada que mirar, díselo.
 
 En los comandos, `KIT` es `docs/kit-ia-invencible`. Se ejecutan desde la raíz del proyecto.
+
+### Si haces todo seguido
+
+1. Usa una sola rama. Después de **cada** tarea, ejecuta su comprobación, actualiza `ESTADO.md`, haz commit y sube la rama: si la conversación se corta, no se pierde nada. Crea el pull request una sola vez, al final.
+2. Una comprobación que falla se arregla antes de seguir. Si no lo consigues en dos intentos, para y cuéntaselo a Antonio.
+3. **Para y pregunta solo en estos casos:**
+   - No hay ningún juego de Pylos en el repositorio.
+   - Las reglas detectadas no tienen tabla, o sale `NO VARIANT MATCHES` (tarea 2).
+4. En lo demás, elige tú y apúntalo en "Decisiones de Antonio" como `supuesto`:
+   - Reglas: las que ya tiene el juego, si hay tabla para ellas. No las cambies.
+   - La persona empieza y puede elegir jugar segunda. Si había modo para dos personas, se conserva.
+   - Los cuatro niveles, con Fácil, Medio, Difícil e Invencible, y este último por defecto.
+   - La IA antigua se desconecta, pero **no se borra** hasta que Antonio lo confirme.
+   - Publicación: si el juego no está publicado, prepáralo para GitHub Pages.
+5. La parte de la tarea 10 que se hace en el móvil la hace Antonio después de fusionar.
+6. Mensaje final, en menos de quince líneas: qué funciona ya y qué ha salido en las comprobaciones; el enlace al pull request; lo que tiene que tocar él, en orden (fusionar, activar GitHub Pages si hace falta con el enlace completo, abrir el juego con `#ia` y jugar dos partidas); y lo que has supuesto, para que diga si quiere cambiar algo.
 
 ### Ver el juego desde la nube
 

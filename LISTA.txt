@@ -1,10 +1,10 @@
 2a9137efed0f3f9656f5049fbfc7d507238df2617f677fd03dab865c1d08f3f6  .claude/settings.json
-1d0aee6700cae30213df63e38fda7f4f8791272d02963ff62c443c9d602b0b63  .claude/skills/tarea/SKILL.md
-4e84080ee050281d6ec3d4d258b5a06567f7c4b364dbb83b9c50a1806e44a193  CLAUDE.md
+64cd5daa797f55e1088546d37b7910865fa92f5d63daec43b95752546602b402  .claude/skills/tarea/SKILL.md
+15f164b4d2d15e6efc9279d29e26cf566fd5cb520f87d18f0bdf02362a585918  CLAUDE.md
 acc97e6e8af7b2134619a9f0abb1df198334018a0beff436fe919b77b89886b7  docs/kit-ia-invencible/.gitignore
 2161555bb961ad85bcc474a8be51c9ee600a75955b6fbd9373506ec8c18f7b48  docs/kit-ia-invencible/1-REGLAS-Y-MODELO.md
 d3758a467258cc695d54d854308b254c6d2f80481361e5bded887741286f18d1  docs/kit-ia-invencible/2-COMO-FUNCIONA-LA-IA.md
-788f4ae0fdbe09cad09fa879f079cd20a3988f1c19fd2893b53c9fda98ef1402  docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md
+5e81e7d40cbd4647db5af1b966ed277c4663b720733b691206c6b9ea86cfbee9  docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md
 e4831b0bab4bb65642eeac64b5adaf7db5ada3f879cd69c1a3298634d7ce32ce  docs/kit-ia-invencible/README.md
 3ae3fdbffa06f00ddf46f0560e2190e33c1cf8af52bcdae904f9b0d52db40118  docs/kit-ia-invencible/codigo/adapter.mjs
 ccad685d2eee27a603865ffce18c555e1706e044b07c07816204ed85fb309855  docs/kit-ia-invencible/codigo/api.mjs
@@ -38,4 +38,4 @@ a2d93b9e3c659c4d93ee86ed3381d52830dac3d5cc811151ea76b7ff49df444a  docs/kit-ia-in
 609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8  docs/kit-ia-invencible/ejemplo/package.json
 698665af5150f5e536366b2ab8e1489c1e04f7e020f1e99a903c3dcc51508d64  docs/kit-ia-invencible/ejemplo/ui.js
 6e99fd71492aa0cfbb4882082f3096025b5229cbe4bc678f44bfbeb2c0a1694e  docs/kit-ia-invencible/movil.css
-4b4966110be99e8ba5b1216598b63c58332100006ffa94666569b0cd52151b1d  docs/kit-ia-invencible/tareas.html
+a081748bde42741638d5c1404eca6dca87f7992a9b0f66fa92df8e1a87a192ae  docs/kit-ia-invencible/tareas.html
