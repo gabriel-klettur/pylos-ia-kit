@@ -22,7 +22,7 @@ Estas normas son para Claude y valen en todas las tareas:
 7. No recortes la lista de jugadas ni añadas azar para "dar variedad".
 8. Una tarea está terminada cuando su comprobación da una de las salidas esperadas. Di siempre qué ha salido de verdad. Si no coincide, dilo; no la des por buena. Si solo falta algo que Antonio tiene que mirar en su móvil, apúntala como `3 (falta que Antonio confirme …)`: **no bloquea la siguiente**, que empieza preguntándoselo.
 9. No subas tablas a Git. Los archivos `.bin` se descargan fuera del proyecto, con `traer-tabla.sh`.
-10. Si Antonio ya ha contestado algo en "Decisiones de Antonio" de `ESTADO.md`, no se lo vuelvas a preguntar. Si puedes terminar la tarea sin su respuesta, termínala, haz una sola pregunta al final y apunta la respuesta cuando llegue. Espera solo cuando la tarea dependa de ella.
+10. Si Antonio ya ha contestado algo en "Decisiones de Antonio" de `ESTADO.md`, no se lo vuelvas a preguntar. Lo apuntado como `supuesto` no es una respuesta. Si puedes terminar la tarea sin su respuesta, termínala, haz una sola pregunta al final y apunta la respuesta cuando llegue. Espera solo cuando la tarea dependa de ella.
 11. `KIT/ejemplo/` es un juego completo con la IA conectada. Úsalo como modelo en las tareas 1 y 6-9, sin copiar sus reglas.
 
 ### Al empezar cada tarea
@@ -40,19 +40,27 @@ En los comandos, `KIT` es `docs/kit-ia-invencible`. Se ejecutan desde la raíz d
 
 ### Si haces todo seguido
 
+En este modo, este apartado manda sobre las demás normas y sobre lo que diga cada tarea.
+
 1. Usa una sola rama. Después de **cada** tarea, ejecuta su comprobación, actualiza `ESTADO.md`, haz commit y sube la rama: si la conversación se corta, no se pierde nada. Crea el pull request una sola vez, al final.
 2. Una comprobación que falla se arregla antes de seguir. Si no lo consigues en dos intentos, para y cuéntaselo a Antonio.
 3. **Para y pregunta solo en estos casos:**
    - No hay ningún juego de Pylos en el repositorio.
+   - El juego no tiene 15 bolas por jugador y una base de 4×4 (tarea 1).
    - Las reglas detectadas no tienen tabla, o sale `NO VARIANT MATCHES` (tarea 2).
 4. En lo demás, elige tú y apúntalo en "Decisiones de Antonio" como `supuesto`:
    - Reglas: las que ya tiene el juego, si hay tabla para ellas. No las cambies.
    - La persona empieza y puede elegir jugar segunda. Si había modo para dos personas, se conserva.
    - Los cuatro niveles, con Fácil, Medio, Difícil e Invencible, y este último por defecto.
    - La IA antigua se desconecta, pero **no se borra** hasta que Antonio lo confirme.
-   - Publicación: si el juego no está publicado, prepáralo para GitHub Pages.
-5. La parte de la tarea 10 que se hace en el móvil la hace Antonio después de fusionar.
-6. Mensaje final, en menos de quince líneas: qué funciona ya y qué ha salido en las comprobaciones; el enlace al pull request; lo que tiene que tocar él, en orden (fusionar, activar GitHub Pages si hace falta con el enlace completo, abrir el juego con `#ia` y jugar dos partidas); y lo que has supuesto, para que diga si quiere cambiar algo.
+   - Publicación: si el juego no está publicado, prepáralo para GitHub Pages. Si el repositorio es privado, no pares: prepáralo igual y pon como primer paso del mensaje final que elija entre hacerlo público o conectar Vercel, Netlify o Cloudflare Pages.
+5. Lo que se mira en el móvil lo hace Antonio después de fusionar, con el mensaje final. No hace falta que abra `comprobar.html` (tarea 5): el panel de su propio juego ya lo prueba.
+6. Mensaje final, en menos de quince líneas: qué funciona ya y qué ha salido en las comprobaciones; el enlace al pull request; lo que tiene que tocar él, en orden; y lo que has supuesto, para que diga si quiere cambiar algo. El orden es:
+   - Si el juego **no se compila**: fusionar y después activar GitHub Pages, si hace falta.
+   - Si **se compila**: primero elegir **GitHub Actions** en los ajustes de Pages y después fusionar.
+   - En los dos casos, al final: abrir el juego con `#ia` y jugar dos partidas, una empezando cada uno.
+
+   Escribe los enlaces completos. Si con sus reglas pierde quien empieza (apartado 1.2 de `1-REGLAS-Y-MODELO.md`), dilo en una frase: cuando empieza la IA, el panel puede decir que perdería ante un rival perfecto, y es normal.
 
 ### Ver el juego desde la nube
 
@@ -127,6 +135,7 @@ Después abre la captura con la herramienta de lectura y mírala.
    - Si el juego era para dos personas, ¿se conserva ese modo? (tarea 7):
    - Dónde se publica el juego (tarea 3):
    - Niveles que se muestran y nivel por defecto (tarea 9):
+   - ¿Se borra la IA antigua? (tarea 9):
    ```
 
 **Comprobación:**
@@ -372,7 +381,7 @@ Todo esto está hecho en `KIT/ejemplo/ui.js` y `KIT/ejemplo/jugada-ia.js`. La ú
 2. A la tercera, termina la partida en empate y muéstralo.
 3. Reinicia el contador en cada partida nueva y descuenta al deshacer.
 
-**Comprobación:** una prueba automática que repita una misma posición tres veces y espere empate. Con jugadas reales es muy laborioso: basta con que la prueba deshaga a mano la jugada en el tablero y en la reserva, y la repita.
+**Comprobación:** una prueba automática que repita una misma posición tres veces y espere empate. Con jugadas reales es muy laborioso: basta con que la prueba deshaga a mano la jugada en el tablero, en la reserva y en el turno, y la repita.
 
 ---
 
@@ -380,7 +389,7 @@ Todo esto está hecho en `KIT/ejemplo/ui.js` y `KIT/ejemplo/jugada-ia.js`. La ú
 
 **Objetivo:** que el jugador pueda elegir.
 
-1. Añade un selector con `easy`, `medium`, `hard` e `invincible`, con los nombres que quiera Antonio. Todos los botones de la página, también los que ya había, deben medir al menos 44 píxeles de alto.
+1. Añade un selector con `easy`, `medium`, `hard` e `invincible`, con los nombres que quiera Antonio. Todos los botones de la página, también los que ya había, deben medir al menos 44 píxeles de alto. Las casillas del tablero pueden ser algo menores en pantallas estrechas.
 2. Pasa el nivel elegido a `pedirJugada(..., { level })`. El cambio puede aplicarse en la siguiente jugada; no hace falta empezar otra partida.
 3. Si con tus reglas pierde quien empieza (apartado 1.2 de `1-REGLAS-Y-MODELO.md`), pregunta a Antonio si en el nivel invencible debe empezar siempre la persona.
 4. Si en alguna jugada del nivel invencible `source` no es `table`, avisa al jugador de que la IA juega sin conexión y puede fallar.
@@ -392,7 +401,7 @@ Todo esto está hecho en `KIT/ejemplo/ui.js` y `KIT/ejemplo/jugada-ia.js`. La ú
 
 ## Tarea 10. Comprobación final
 
-Ejecuta todo seguido, poniendo tus reglas en lugar de `'{}'` en la primera línea, y resume la salida en `ESTADO.md`:
+Ejecuta todo seguido, poniendo el nombre de tu tabla en lugar de `NOMBRE` y tus reglas en lugar de `'{}'`, y resume la salida en `ESTADO.md`:
 
 ```bash
 bash KIT/codigo/traer-tabla.sh NOMBRE
@@ -414,7 +423,7 @@ Lista para Antonio, en el móvil y con `#ia` en la dirección. Pregúntale los p
 
 - [ ] Una partida completa empezando la IA y otra empezando él.
 - [ ] Partida nueva mientras la IA piensa: no aparece ninguna jugada antigua.
-- [ ] Deshacer, también mientras la IA piensa: vuelve a tocarle a él y la partida sigue.
+- [ ] Si hay botón de deshacer: usarlo, también mientras la IA piensa: vuelve a tocarle a él y la partida sigue.
 - [ ] Con el modo avión activado a mitad de partida: la IA sigue jugando, y el juego y la línea de abajo avisan de que no es invencible.
 - [ ] La pantalla no se congela mientras la IA piensa y los botones se pulsan bien con el dedo.
 

@@ -6,7 +6,7 @@ Este proyecto añade una IA invencible a un juego de Pylos. El dueño es Antonio
 **Antonio trabaja solo desde el móvil**, con la app de Claude:
 
 - No tiene terminal ni ordenador. No le pidas que ejecute comandos, abra `localhost` ni mire la consola del navegador. Hazlo tú.
-- Contéstale en español y corto: primero el resultado, en menos de diez líneas, sin tablas anchas ni bloques largos de código.
+- Contéstale en español y corto: primero el resultado, en menos de diez líneas (salvo el mensaje final de `/tarea todo`), sin tablas anchas ni bloques largos de código.
 - Hazle las preguntas de una en una, con opciones numeradas para que responda con un número.
 - Escribe los enlaces completos, para que pueda tocarlos.
 - Solo ve el juego en su dirección pública, después de fusionar el pull request. Añade `#ia` al final para enseñarle el panel de la IA.

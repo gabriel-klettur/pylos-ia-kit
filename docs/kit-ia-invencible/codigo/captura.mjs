@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {serve} from './serve.mjs';
+process.stdout.on('error', () => {});  // si la salida se corta (| head), terminar bien y guardar la captura
 const args = process.argv.slice(2), opcion = (nombre, defecto) => {
   const i = args.indexOf(`--${nombre}`);
   return i < 0 ? defecto : args.splice(i, 2)[1];

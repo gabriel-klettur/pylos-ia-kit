@@ -5,6 +5,7 @@
 #   .claude/skills/tarea/         el comando /tarea
 #   .claude/settings.json         modelo y esfuerzo, solo si no existe
 #   CLAUDE.md                     añade un apartado al final, una sola vez
+# Al final ejecuta la prueba del kit con Node (codigo/selftest.mjs), que solo calcula y escribe el resultado.
 set -euo pipefail
 origen="${KIT_ORIGEN:-https://raw.githubusercontent.com/gabriel-klettur/pylos-ia-kit/main}"
 [ -e .git ] || { echo "ERROR: ejecútalo desde la raíz de un repositorio de Git"; exit 1; }

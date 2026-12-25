@@ -38,11 +38,10 @@ Claude tarda un rato. Puedes guardar el móvil: la conversación sigue sola. Sol
 
 ## 4. Acepta los cambios y juega
 
-1. Claude termina y te da el enlace a un **pull request**, que es la propuesta de cambios. Si no te lo da, toca **Create PR** en la conversación o pídeselo.
+1. Claude termina y te da el enlace a un **pull request**, que es la propuesta de cambios. Si no te lo da, toca **Create PR** en la conversación o pídeselo. Lee su mensaje antes de seguir: si hay que cambiar algún ajuste en GitHub, te dice cuál y en qué orden. Es una sola vez.
 2. Ábrelo y toca **Merge pull request** y luego **Confirm merge**. Con eso los cambios entran en tu juego.
-3. Si tu juego no estaba publicado, Claude te dirá qué ajuste tocar en GitHub. Es una sola vez.
-4. Espera un par de minutos y abre tu juego. Si añades `#ia` al final de la dirección, abajo aparece una línea que dice si la IA funciona.
-5. Juega dos partidas: una empezando tú y otra empezando la IA.
+3. Espera un par de minutos y abre tu juego. Si añades `#ia` al final de la dirección, abajo aparece una línea que dice si la IA funciona.
+4. Juega dos partidas: una empezando tú y otra empezando la IA.
 
 Si algo va mal, toca esa línea, después **Copiar para Claude**, y pégalo en la conversación.
 

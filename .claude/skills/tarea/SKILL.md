@@ -11,7 +11,7 @@ Tarea pedida: $ARGUMENTS
 Si se ha pedido `todo`, o que lo hagas de principio a fin:
 
 1. Lee `docs/kit-ia-invencible/ESTADO.md`, si existe, para saber por dónde empezar.
-2. Lee entero `docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md`. Las normas y el apartado "Si haces todo seguido" mandan sobre lo que diga cada tarea.
+2. Lee entero `docs/kit-ia-invencible/3-PLAN-DE-TRABAJO.md`. El apartado "Si haces todo seguido" manda sobre las demás normas y sobre lo que diga cada tarea.
 3. Haz las tareas pendientes en orden, de la 0 a la 10, sin pararte entre ellas. Ejecuta de verdad la comprobación de cada una y sube la rama al terminarla.
 4. Crea un único pull request al final y escribe el mensaje que pide el plan.
 
